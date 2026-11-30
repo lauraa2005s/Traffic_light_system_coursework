@@ -1,8 +1,8 @@
 /*
  * Filename: outputs.c
- * Author:
- * Date:
- * Revision Number: 1
+ * Author: Laura Salomon
+ * Date: 30/11/26
+ * Revision Number: 0.2
  * Target Device: PIC18F452
  * Compiler: XC8
  * Summary: Output decoding. Turns the state number into the light outputs
