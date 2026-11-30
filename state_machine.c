@@ -7,6 +7,7 @@
  * Compiler: XC8
  * Summary: The finite state machine, written as a switch-case so that every
  *          case matches one state on the state transition diagram.
+ */
 
 //Included Files
 #include "trafficlightsystem.h"
