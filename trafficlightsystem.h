@@ -23,7 +23,6 @@
 #define TICKS_PER_SECOND  100        //Timer 2 gives one tick every 10ms
 
 //States S1-S8
-//These match the state transition diagram and state table exactly
 #define S1  1   //Main GREEN,      Side RED,       Ped RED
 #define S2  2   //Main AMBER,      Side RED,       Ped RED
 #define S3  3   //Main RED,        Side RED,       Ped RED   (all red)
@@ -35,19 +34,18 @@
 #define NUM_STATES 8
 
 //time spent in each state
-//Change the number of seconds here to alter the timing of each phase
-#define T_S1  (10 * TICKS_PER_SECOND)  //Main green MINIMUM - 10s (requests are ignored for this long)
-#define T_S1_MAX (120 * TICKS_PER_SECOND) //Main green MAXIMUM - 2 min (then main traffic stops holding green)
+#define T_S1  (10 * TICKS_PER_SECOND)  //Main green min is 10s 
+#define T_S1_MAX (120 * TICKS_PER_SECOND) //Main green max is 2 min 
 #define T_S2  (3  * TICKS_PER_SECOND)  //Main amber
-#define T_S3  (3  * TICKS_PER_SECOND)  //All red clearance
-#define T_S4  (2  * TICKS_PER_SECOND)  //Side red + amber - 2s (TSRGD 2016 Sch.14 para 4(3))
+#define T_S3  (3  * TICKS_PER_SECOND)  //all red clearance
+#define T_S4  (2  * TICKS_PER_SECOND)  //Side red + amber is 2s 
 #define T_S5  (60  * TICKS_PER_SECOND)  //Side green
 #define T_S6  (3  * TICKS_PER_SECOND)  //Side amber
-#define T_S7  (8  * TICKS_PER_SECOND)  //Pedestrian green - 8s (DfT TAL 5/05: 6-12s)
-#define T_S8  (2  * TICKS_PER_SECOND)  //Main red + amber - 2s (TSRGD 2016 Sch.14 para 4(3))
+#define T_S7  (8  * TICKS_PER_SECOND)  //Pedestrian green is 8s 
+#define T_S8  (2  * TICKS_PER_SECOND)  //Main red + amber is 2s 
 
 //sensor settings
-//ADC is left justified, so ADRESH is 0-255 for 0V-5V (about 19.6mV per step)
+//ADC is left justified, so ADRESH is 0-255 for 0V-5V
 #define VEHICLE_ON_LEVEL   72   //1.4V / 5V * 255 = 71.4 -> above this = vehicle
 #define VEHICLE_OFF_LEVEL  26   //0.5V / 5V * 255 = 25.5 -> below this = no vehicle
 #define NUM_SENSORS        4
@@ -57,7 +55,7 @@
 #define SIDE_SENSOR_2      3    //AN3 = RA3
 
 //output pins
-//LAT registers are used for outputs to avoid read-modify-write problems
+//LAT registers are used 
 #define MAIN_RED      LATDbits.LATD7
 #define MAIN_AMBER    LATDbits.LATD6
 #define MAIN_GREEN    LATDbits.LATD5
@@ -86,17 +84,17 @@ extern volatile unsigned char road_sensors[NUM_SENSORS]; //Latest 8 bit ADC read
 extern volatile unsigned char current_channel;           //Channel currently being converted
 extern volatile unsigned char ped_request;            //1 = pedestrian button has been pressed
 
-extern unsigned char sensor_present[NUM_SENSORS];     //1 = vehicle on that sensor (after hysteresis)
-extern unsigned char main_traffic;                    //Vehicle on either main road sensor (live)
+extern unsigned char sensor_present[NUM_SENSORS];     //1 = vehicle on that sensor 
+extern unsigned char main_traffic;                    //Vehicle on either main road sensor
 extern unsigned char main_input;                      //State machine input 1 (M)
 extern unsigned char max_green_reached;               //1 = main road has had its 2 minute maximum
 extern unsigned int  max_green_timer;                 //Ticks left before the main green maximum
-extern unsigned char side_request;                    //REQUEST flag - side road vehicle seen (latched)
-extern unsigned char side_served;                     //SERVED flag - side road had its green this cycle
-extern unsigned char ped_served;                      //SERVED flag - pedestrians had their green this cycle
+extern unsigned char side_request;                    //request flag - side road vehicle seen (latched)
+extern unsigned char side_served;                     //served flag - side road had its green this cycle
+extern unsigned char ped_served;                      //served flag - pedestrians had their green this cycle
 extern unsigned char side_input;                      //State machine input 2 (S)
 extern unsigned char ped_input;                       //State machine input 3 (P)
-extern unsigned char sm_inputs;                       //M,S,P packed as 3 bits for the watch window
+extern unsigned char sm_inputs;                       //m,s,p as 3 bits for the watch window
 extern unsigned char current_state;                   //Present state S1-S8
 extern unsigned int  state_timer;                     //Ticks left in present state
 
