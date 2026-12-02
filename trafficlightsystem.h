@@ -1,8 +1,8 @@
 /*
  * Filename: trafficlightsystem.h
- * Author:
- * Date:
- * Revision Number: 1
+ * Author: Laura Salomon
+ * Date: 18/11/26
+ * Revision Number: 0.1
  * Target Device: PIC18F452
  * Compiler: XC8
  * Summary: Shared header for the traffic light controller. Every .c file
@@ -17,27 +17,13 @@
 //Included Files
 #include <xc.h>
 
-/* Connection information (from the coursework brief, page 4)
- * RA0  Analogue in  - Main road sensor 1        (AN0)
- * RA1  Analogue in  - Side road sensor 1        (AN1)
- * RA2  Analogue in  - Main road sensor 2        (AN2)
- * RA3  Analogue in  - Side road sensor 2        (AN3)
- * RB0  Digital in   - Pedestrian buttons (all in parallel, active low, INT0)
- * RB2, RD0, RE0     - Pedestrian crossing greens (same signal)
- * RB3, RD1, RE1     - Pedestrian crossing reds   (same signal)
- * RB4-RB7           - Wait lights (each driven separately)
- * RD2 / RD3 / RD4   - Side road Green / Amber / Red
- * RD5 / RD6 / RD7   - Main road Green / Amber / Red
- * All outputs are active high.
-*/
-
 //Definitions
 
-//---------------- Clock and timing ----------------
-#define _XTAL_FREQ        24000000UL //Crystal frequency fosc = 24MHz (HS) - given for the demo board
-#define TICKS_PER_SECOND  100        //Timer 2 gives one "tick" every 10ms
+//clk and timings
+#define _XTAL_FREQ        24000000UL //Crystal frequency fosc = 24MHz (HS) same one as lab
+#define TICKS_PER_SECOND  100        //Timer 2 gives one tick every 10ms
 
-//---------------- State numbers ----------------
+//States S1-S8
 //These match the state transition diagram and state table exactly
 #define S1  1   //Main GREEN,      Side RED,       Ped RED
 #define S2  2   //Main AMBER,      Side RED,       Ped RED
@@ -49,7 +35,7 @@
 #define S8  8   //Main RED+AMBER,  Side RED,       Ped RED
 #define NUM_STATES 8
 
-//---------------- Time spent in each state (in ticks) ----------------
+//time spent in each state
 //Change the number of seconds here to alter the timing of each phase
 #define T_S1  (10 * TICKS_PER_SECOND)  //Main green MINIMUM - 10s (requests are ignored for this long)
 #define T_S1_MAX (120 * TICKS_PER_SECOND) //Main green MAXIMUM - 2 min (then main traffic stops holding green)
@@ -61,7 +47,7 @@
 #define T_S7  (15  * TICKS_PER_SECOND)  //Pedestrian green
 #define T_S8  (2  * TICKS_PER_SECOND)  //Main red + amber - 2s (TSRGD 2016 Sch.14 para 4(3))
 
-//---------------- Sensor (ADC) settings ----------------
+//sensor settings
 //ADC is left justified, so ADRESH is 0-255 for 0V-5V (about 19.6mV per step)
 #define VEHICLE_ON_LEVEL   72   //1.4V / 5V * 255 = 71.4 -> above this = vehicle
 #define VEHICLE_OFF_LEVEL  26   //0.5V / 5V * 255 = 25.5 -> below this = no vehicle
@@ -71,7 +57,7 @@
 #define MAIN_SENSOR_2      2    //AN2 = RA2
 #define SIDE_SENSOR_2      3    //AN3 = RA3
 
-//---------------- Output pins ----------------
+//output pins
 //LAT registers are used for outputs to avoid read-modify-write problems
 #define MAIN_RED      LATDbits.LATD7
 #define MAIN_AMBER    LATDbits.LATD6
@@ -92,7 +78,7 @@
 #define WAIT_LIGHT_3  LATBbits.LATB6
 #define WAIT_LIGHT_4  LATBbits.LATB7
 
-//---------------- Input pins ----------------
+//input pins
 #define PED_BUTTON    PORTBbits.RB0   //Active low
 
 //Global Variables (defined in globals.c, "extern" lets other files use them)
@@ -115,7 +101,7 @@ extern unsigned char sm_inputs;                       //M,S,P packed as 3 bits f
 extern unsigned char current_state;                   //Present state S1-S8
 extern unsigned int  state_timer;                     //Ticks left in present state
 
-//Functions (prototypes)
+//Functions 
 //hardware.c
 void setup_ports(void);
 //adc.c
@@ -136,4 +122,4 @@ void run_state_machine(void);
 void update_outputs(void);
 void all_red(void);
 
-#endif //TRAFFIC_H
+#endif 
