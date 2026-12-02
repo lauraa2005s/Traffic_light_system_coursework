@@ -7,8 +7,7 @@
  * Compiler: XC8
  * Summary: Shared header for the traffic light controller. Every .c file
  *          includes this so they all agree on pin names, state numbers,
- *          timings, shared (global) variables and function prototypes.
- *          Add this file under "Header Files" in the MPLAB X project.
+ *          and timings
 */
 
 #ifndef TRAFFICLIGHTSYSTEM_H
