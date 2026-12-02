@@ -14,19 +14,15 @@
 //Included Files
 #include "trafficlightsystem.h"
 
-/* Connection information
- * None.
-*/
-
 //Global Variables
 
-//---- Written by interrupts (so must be volatile) ----
+//written by interrupts so must be volatile
 volatile unsigned char tick_flag = 0;                 //Timer 2 sets this to 1 every 10ms
 volatile unsigned char road_sensors[NUM_SENSORS] = {0}; //Latest reading (ADRESH) from AN0-AN3
 volatile unsigned char current_channel = 0;             //Which ADC channel is being converted now
 volatile unsigned char ped_request = 0;               //1 = a crossing button has been pressed (latched)
 
-//---- Written by the main loop only ----
+//written by main loop
 unsigned char sensor_present[NUM_SENSORS] = {0};      //1 = vehicle detected on that sensor
 unsigned char main_traffic = 0;                       //Vehicle on either main road sensor (live)
 unsigned char main_input = 0;                         //Input M: main_traffic AND NOT max_green_reached
