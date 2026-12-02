@@ -80,7 +80,7 @@
 //input pins
 #define PED_BUTTON    PORTBbits.RB0   //Active low
 
-//Global Variables (defined in globals.c, "extern" lets other files use them)
+//Global Variables
 extern volatile unsigned char tick_flag;              //Set by Timer 2 every 10ms
 extern volatile unsigned char road_sensors[NUM_SENSORS]; //Latest 8 bit ADC reading per sensor
 extern volatile unsigned char current_channel;           //Channel currently being converted
