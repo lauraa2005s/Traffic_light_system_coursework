@@ -43,7 +43,7 @@
 #define T_S4  (2  * TICKS_PER_SECOND)  //Side red + amber - 2s (TSRGD 2016 Sch.14 para 4(3))
 #define T_S5  (60  * TICKS_PER_SECOND)  //Side green
 #define T_S6  (3  * TICKS_PER_SECOND)  //Side amber
-#define T_S7  (15  * TICKS_PER_SECOND)  //Pedestrian green
+#define T_S7  (8  * TICKS_PER_SECOND)  //Pedestrian green - 8s (DfT TAL 5/05: 6-12s)
 #define T_S8  (2  * TICKS_PER_SECOND)  //Main red + amber - 2s (TSRGD 2016 Sch.14 para 4(3))
 
 //sensor settings
