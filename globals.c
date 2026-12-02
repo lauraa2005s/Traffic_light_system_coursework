@@ -1,14 +1,12 @@
 /*
  * Filename: globals.c
- * Author:
- * Date:
+ * Author: Laura Salomon
+ * Date: 02/12
  * Revision Number: 1
  * Target Device: PIC18F452
  * Compiler: XC8
- * Summary: Defines (creates) every global variable used by the system.
- *          They are declared "extern" in trafficlightsystem.h so the other files can use them.
- *          Variables changed inside an interrupt are "volatile" so the compiler
- *          always re-reads them instead of using an old copy.
+ * Summary: Defines every global variable used by the system.
+ *          They are declared extern in trafficlightsystem.h so the other files can use them.
 */
 
 //Included Files
