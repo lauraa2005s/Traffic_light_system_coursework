@@ -46,8 +46,8 @@
 
 //sensor settings
 //ADC is left justified, so ADRESH is 0-255 for 0V-5V
-#define VEHICLE_ON_LEVEL   72   //1.4V / 5V * 255 = 71.4 -> above this = vehicle
-#define VEHICLE_OFF_LEVEL  26   //0.5V / 5V * 255 = 25.5 -> below this = no vehicle
+#define VEHICLE_ON_LEVEL   72   //1.4V / 5V * 255 = 71.4
+#define VEHICLE_OFF_LEVEL  26   //0.5V / 5V * 255 = 25.5 
 #define NUM_SENSORS        4
 #define MAIN_SENSOR_1      0    //AN0 = RA0
 #define SIDE_SENSOR_1      1    //AN1 = RA1
